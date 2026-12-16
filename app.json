@@ -22,8 +22,11 @@
       "url": "heroku/nodejs"
     },
     {
+      "url": "https://github.com/heroku/heroku-buildpack-nodejs.git"
+    },
+    {
       "url": "https://github.com/jonathanong/heroku-buildpack-ffmpeg-latest"
     }
   ],
-  "stack": "heroku-24"
+  "stack": "heroku-26"
 }
