@@ -1,7 +1,6 @@
 {
     "name": "prince-mdx",
     "version": "4.6.0",
-    "type": "module",
     "description": "Prince Mdx is a powerful and user-friendly WhatsApp multi-device bot built with Baileys. 🤖",
     "author": "Prince Tech",
     "license": "MIT",
@@ -10,8 +9,9 @@
   "npm": "10.x"
 },
     "scripts": {
-        "start": "node prince-mdx.js",
-        "start:pm2": "pm2 start prince-mdx.js --deep-monitoring --attach --name prince-mdx",
+        "start": "node index.js",
+        "postinstall": "node scripts/patch-baileys-self-group-retry.js",
+        "start:pm2": "pm2 start index.js --deep-monitoring --attach --name prince-mdx",
         "stop": "pm2 stop prince-mdx",
         "restart": "pm2 restart prince-mdx && pm2 logs",
         "stash": "git stash && git stash drop"
@@ -25,7 +25,7 @@
         "@dark-yasiya/yt-dl.js": "latest",
         "@google/genai": "latest",
         "@google/generative-ai": "0.21.0",
-        "prince-baileys": "npm:@whiskeysockets/baileys@7.0.0-rc14",
+        "prince-baileys": "npm:keithbaileys@1.1.7",
         "@octokit/rest": "^22.0.0",
         "@vitalets/google-translate-api": "^9.2.1",
         "api-dylux": "latest",
@@ -51,7 +51,7 @@
         "http": "^0.0.1-security",
         "https": "^1.0.0",
         "javascript-obfuscator": "^4.1.1",
-        "jimp": "^1.6.1",
+        "jimp": "^0.16.3",
         "link-preview-js": "^3.0.0",
         "mathjs": "^14.3.1",
         "megajs": "1.3.5",
