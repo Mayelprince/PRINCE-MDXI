@@ -9,9 +9,9 @@
   "npm": "10.x"
 },
     "scripts": {
-        "start": "node index.js",
+        "start": "node prince-mdx.js",
         "postinstall": "node scripts/patch-baileys-self-group-retry.js",
-        "start:pm2": "pm2 start index.js --deep-monitoring --attach --name prince-mdx",
+        "start:pm2": "pm2 start prince-mdx.js --deep-monitoring --attach --name prince-mdx",
         "stop": "pm2 stop prince-mdx",
         "restart": "pm2 restart prince-mdx && pm2 logs",
         "stash": "git stash && git stash drop"
