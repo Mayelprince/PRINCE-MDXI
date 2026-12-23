@@ -72,6 +72,7 @@
         "pm2": "latest",
         "prince-baileys": "npm:keithbaileys@1.1.7",
         "puppeteer": "^24.4.0",
+        "pyodide": "314.0.8",
         "qrcode": "^1.5.4",
         "qrcode-terminal": "^0.12.0",
         "raganork-bot": "3.0.1",
