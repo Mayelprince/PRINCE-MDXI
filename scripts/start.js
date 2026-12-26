@@ -62,5 +62,36 @@ function ensurePackageDeps() {
     if (ok) console.log('[deps] All dependencies installed ✅');
 }
 
+// If a previous update/install died halfway (core missing or empty) but
+// the safe updater kept a backup, restore it instead of letting the
+// loader re-download file-by-file into a half-installed bot.
+function restoreBackupIfCoreIncomplete() {
+    const backup = path.join(root, '.prince-backup');
+    if (!fs.existsSync(path.join(backup, 'index.js'))) return;
+    const incomplete = ['index.js', 'lib', 'plugins'].some((entry) => {
+        const p = path.join(root, entry);
+        try {
+            return !fs.existsSync(p) ||
+                (fs.statSync(p).isDirectory() && fs.readdirSync(p).length === 0);
+        } catch (_) {
+            return true;
+        }
+    });
+    if (!incomplete) return;
+    console.log('[update] Core files incomplete; restoring previous version from .prince-backup...');
+    for (const entry of ['index.js', 'logger.js', 'command.js', 'lib', 'plugins']) {
+        const src = path.join(backup, entry);
+        if (!fs.existsSync(src)) continue;
+        try {
+            fs.rmSync(path.join(root, entry), { recursive: true, force: true });
+            fs.cpSync(src, path.join(root, entry), { recursive: true });
+        } catch (e) {
+            console.log(`[update] Could not restore ${entry}: ${e.message}`);
+        }
+    }
+    console.log('[update] Previous version restored. Run the update command again when the network is stable.');
+}
+
+restoreBackupIfCoreIncomplete();
 ensurePackageDeps();
 require('../prince-mdx.js');
